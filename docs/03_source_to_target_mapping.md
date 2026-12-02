@@ -6,7 +6,7 @@ Column-level logic from each source system to the star schema. All timestamps le
 
 | Target column | Source system.table.column | Logic | Sample SQL |
 |---|---|---|---|
-| payment_id | gateway.gateway_payments.payment_id | Keep the latest event per payment (retries log `pending` first, DQ-001) | `row_number() over (partition by payment_id order by updated_at desc) = 1` |
+| payment_id | gateway.gateway_payments.payment_id | Keep the latest event per payment (retries log `pending` first, DQ-001) | `row_number() over (partition by payment_id order by updated_at desc, status = 'pending') = 1` (a final status wins a tie) |
 | date_key | gateway.gateway_payments.created_at | UTC to Singapore time, then date | `cast(created_at + interval 8 hour as date)` |
 | merchant_sk | kyc.kyc_risk_rating_changes + onboarding + crm | Version valid at creation | `p.created_at_sgt >= m.valid_from and p.created_at_sgt < m.valid_to` |
 | corridor_key | gateway.source_country, destination_country | Concatenate | `source_country \|\| '-' \|\| destination_country` |

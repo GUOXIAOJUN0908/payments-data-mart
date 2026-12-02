@@ -1,5 +1,5 @@
 incident_id,source_system,start_date,end_date,description,owner,status,handling
-DQ-001,gateway,2025-10-01,2026-09-30,Retries log a payment twice: first as pending then with its final status,Payments engineering,Accepted,Staging keeps the latest event per payment
+DQ-001,gateway,2025-10-01,2026-09-30,Retries log a payment twice: first as pending then with its final status,Payments engineering,Accepted,"Staging keeps the latest event per payment; a final status wins a same-second tie"
 DQ-002,market_data,2025-10-01,2026-09-30,FX rates are not published on weekends or public holidays,Treasury,Accepted,Latest published rate carried forward
 DQ-003,ledger,2026-05-12,2026-05-14,Completed payments were not posted to the ledger during a posting job failure,Finance systems,Open,Listed in rec_payments_vs_ledger; excluded from Finance revenue until reposted
 DQ-004,onboarding,2025-10-01,2026-09-30,Some country codes captured in lower case by the old onboarding form,Onboarding,Fixed in source,Upper-cased in staging
