@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: mart_finance_monthly
+    description: Finance dashboard dataset, one row per month, product and corridor. Ties to the ledger.
+    columns:
+      - name: gmv_sgd
+        description: "{{ doc('gmv') }}"
+      - name: net_revenue_sgd
+        description: "{{ doc('net_revenue') }}"
+      - name: take_rate
+        description: "{{ doc('take_rate') }}"
+  - name: mart_kpis_monthly
+    description: Company KPIs, one row per month.
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+      - name: active_merchants
+        description: "{{ doc('active_merchants') }}"
+      - name: take_rate
+        description: "{{ doc('take_rate') }}"
+      - name: success_rate
+        description: "{{ doc('success_rate') }}"
+      - name: kyt_alerts_per_1000_cross_border
+        description: "{{ doc('kyt_alert_rate') }}"
+  - name: mart_corridor_monthly
+    description: Corridor scorecard, one row per corridor per month.
+    columns:
+      - name: take_rate
+        description: "{{ doc('take_rate') }}"
+      - name: fx_margin
+        description: "{{ doc('fx_margin') }}"
+      - name: median_settlement_hours
+        description: "{{ doc('settlement_hours') }}"

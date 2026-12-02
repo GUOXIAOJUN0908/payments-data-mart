@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: dim_corridor
+    description: One row per corridor (source country, destination country and currencies).
+    columns:
+      - name: corridor_key
+        data_tests: [unique, not_null]
+  - name: dim_merchant
+    description: Merchant dimension. Type 2 on risk rating; type 1 on the other attributes.
+    columns:
+      - name: merchant_sk
+        description: Surrogate key of the merchant version.
+        data_tests: [unique, not_null]
+      - name: risk_rating
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low, medium, high]
+  - name: fct_payments
+    description: One row per payment (accumulating snapshot of its life cycle).
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: merchant_sk
+        description: Merchant version in force when the payment was created.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_merchant')
+                field: merchant_sk
+      - name: corridor_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_corridor')
+                field: corridor_key
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: gmv_sgd
+        description: "{{ doc('gmv') }}"
+      - name: fee_revenue_sgd
+        description: "{{ doc('fee_revenue') }}"
+      - name: fx_revenue_sgd
+        description: "{{ doc('fx_revenue') }}"
+      - name: net_revenue_sgd
+        description: "{{ doc('net_revenue') }}"
+      - name: settlement_hours
+        description: "{{ doc('settlement_hours') }}"
+  - name: fct_merchant_monthly
+    description: One row per merchant per month since onboarding (periodic snapshot).
+    columns:
+      - name: is_active
+        description: "{{ doc('active_merchants') }}"

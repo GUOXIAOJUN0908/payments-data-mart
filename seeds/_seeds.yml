@@ -1,0 +1,7 @@
+version: 2
+
+seeds:
+  - name: finance_manual_journals
+    description: Manual journals posted by Finance that have no payment behind them.
+  - name: data_quality_incidents
+    description: Data quality issues raised with source owners, and how the warehouse handles each one.

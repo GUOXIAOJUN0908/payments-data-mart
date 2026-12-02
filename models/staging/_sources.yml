@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Tables as they land from each source system. Timestamps are UTC unless stated.
+    schema: raw
+    tables:
+      - name: gateway_payments
+        description: "Payment gateway events. A retried payment appears more than once: first `pending`, then its final status. Timestamps in UTC."
+      - name: ledger_entries
+        description: Core ledger postings, double entry, in SGD. `posted_at` in UTC.
+      - name: onboarding_merchants
+        description: Merchant onboarding system, current record per merchant.
+      - name: kyc_risk_rating_changes
+        description: KYC system. Every risk rating a merchant has had, with the time it changed (Singapore time).
+      - name: kyt_alerts
+        description: Transaction monitoring (KYT) alerts on payments. `created_at` in UTC.
+      - name: settlement_batches
+        description: Settlement system batches paid out to merchants or beneficiaries. `settled_at` in UTC.
+      - name: settlement_items
+        description: Settlement system, payments included in each batch.
+      - name: crm_accounts
+        description: CRM, current business development owner and segment per merchant. No history is kept.
+      - name: fx_rates
+        description: Mid-market rates in SGD per unit of currency. Published on business days only.
+      - name: finance_monthly_revenue
+        description: Finance team's monthly revenue report by product, built from the ledger plus manual journals, by Singapore month.

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_gateway__payments
+    description: One row per payment, the latest gateway event; Singapore time.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [succeeded, failed, refunded]
+      - name: product
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [acquiring, payout]
+  - name: stg_ledger__entries
+    columns:
+      - name: entry_id
+        data_tests: [unique, not_null]
+      - name: direction
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [debit, credit]
+  - name: stg_onboarding__merchants
+    columns:
+      - name: merchant_id
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [SG]
+  - name: stg_crm__accounts
+    columns:
+      - name: merchant_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_onboarding__merchants')
+                field: merchant_id
+  - name: stg_kyt__alerts
+    columns:
+      - name: alert_id
+        data_tests: [unique, not_null]
+      - name: payment_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_gateway__payments')
+                field: payment_id
+  - name: stg_settlement__items
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]

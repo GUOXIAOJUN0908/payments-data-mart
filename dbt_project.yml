@@ -1,0 +1,37 @@
+name: payments_data_mart
+version: "1.0.0"
+config-version: 2
+profile: payments_data_mart
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  start_date: "2025-10-01"
+  end_date: "2026-09-30"
+
+models:
+  payments_data_mart:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+    reconciliation:
+      +schema: reconciliation
+      +materialized: table
+
+seeds:
+  payments_data_mart:
+    +schema: reference
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,10 @@
+[project]
+name = "payments-data-mart"
+version = "1.0.0"
+description = "Kimball star schema and Finance dashboard for a simulated payment institution, built with dbt and DuckDB"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests_py"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

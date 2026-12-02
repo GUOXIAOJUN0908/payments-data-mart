@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_fx_rates_daily
+    description: Rates for every calendar day; weekend and holiday gaps carry the last published rate forward.
+    columns:
+      - name: sgd_per_unit
+        data_tests: [not_null]
+  - name: int_payments_valued
+    columns:
+      - name: gmv_sgd
+        description: "{{ doc('gmv') }}"
+        data_tests: [not_null]
+  - name: int_merchant_risk_history
+    description: Validity periods of each merchant's risk rating.
+  - name: int_revenue_events
+    description: Revenue events (completion, refund) by Singapore month.

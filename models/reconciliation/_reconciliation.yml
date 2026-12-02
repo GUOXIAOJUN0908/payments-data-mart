@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: rec_payments_vs_ledger
+    description: Payment-level exceptions between the mart and the ledger.
+    columns:
+      - name: issue
+        description: Only payments missing from the ledger are expected, and they must sit in a logged incident.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [missing_in_ledger]
+  - name: rec_revenue_vs_finance
+    description: Monthly mart revenue vs the Finance report, with the explanation for every difference.
